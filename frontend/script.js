@@ -1,22 +1,24 @@
-// LOAD PROJECTS
+const API_BASE_URL = window.API_BASE_URL || "http://localhost:5000";
 
+
+// LOAD PROJECTS
 async function loadProjects() {
 
     try {
 
         const response =
-        await fetch("http://localhost:5000/projects");
+            await fetch(`${API_BASE_URL}/projects`);
 
         const projects =
-        await response.json();
+            await response.json();
 
         const container =
-        document.getElementById("projects-container");
+            document.getElementById("projects-container");
 
         projects.forEach(project => {
 
             const card =
-            document.createElement("div");
+                document.createElement("div");
 
             card.classList.add("project-card");
 
@@ -34,7 +36,7 @@ async function loadProjects() {
 
     }
 
-    catch(error){
+    catch (error) {
 
         console.log(error);
 
@@ -45,66 +47,64 @@ loadProjects();
 
 
 // CONTACT FORM
-
 const form =
-document.getElementById("contact-form");
+    document.getElementById("contact-form");
 
 form.addEventListener("submit",
-async (e) => {
+    async (e) => {
 
-    e.preventDefault();
+        e.preventDefault();
 
-    const name =
-    document.getElementById("name").value;
+        const name =
+            document.getElementById("name").value;
 
-    const email =
-    document.getElementById("email").value;
+        const email =
+            document.getElementById("email").value;
 
-    const message =
-    document.getElementById("message").value;
+        const message =
+            document.getElementById("message").value;
 
-    try {
+        try {
 
-        const response =
-        await fetch(
-            "http://localhost:5000/contact",
-            {
-                method: "POST",
+            const response =
+                await fetch(`${API_BASE_URL}/contact`,
+                    {
+                        method: "POST",
 
-                headers: {
-                    "Content-Type":
-                    "application/json"
-                },
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
 
-                body: JSON.stringify({
-                    name,
-                    email,
-                    message
-                })
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            message
+                        })
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            if (data.success) {
+
+                alert(
+                    "Message sent successfully!"
+                );
+
+                form.reset();
             }
-        );
 
-        const data =
-        await response.json();
-
-        if(data.success){
-
-            alert(
-                "Message sent successfully!"
-            );
-
-            form.reset();
         }
 
-    }
+        catch (error) {
 
-    catch(error){
+            console.log(error);
 
-        console.log(error);
+            alert(
+                "Error sending message"
+            );
+        }
 
-        alert(
-            "Error sending message"
-        );
-    }
-
-});
+    });
