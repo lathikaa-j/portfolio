@@ -1,4 +1,4 @@
-const API_BASE_URL = window.API_BASE_URL || "http://localhost:5000";
+const API_BASE_URL = "https://portfolio-backend-vuv1.onrender.com";
 
 
 // LOAD PROJECTS
